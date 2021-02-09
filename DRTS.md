@@ -22,3 +22,6 @@ CREATE TABLE LoLText (
 ```
 
 > Another interesting part about this system is that text content may contain predefined variables (see below) which can be filled in at runtime.
+
+# Adding a New `LoLTextGroup`
+One of the core features of this system is scalability which is why adding a new text grouping is very easy for developers. What's interesting here is that a new group can be added at runtime (via cli commands), but it won't be accessed until a new compile time change is made to the system (ie. the new grouping is used in the bot). When adding a new grouping 2 factors should be considered: bot usage and grammatical usage. It is very possible that a new grouping may be added because an existing grouping needs to be expanded (ie adding a new grammatical usage to an existing bot usage). However there should not be any duplicate groupings existing in the database.
