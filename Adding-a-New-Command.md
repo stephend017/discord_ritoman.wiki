@@ -1,9 +1,9 @@
 # Overview
 The command API for discord_ritoman is very robust and designed to make adding a new command easy. The API currently includes support for defining and registering a command, defining a help message for the command, and defining the default and optioned behavior. This document will go over how to build a command using this system that includes all of those features. 
 
-- **[📁 File Structure](#-File-Structure)**
-- **[🔨 Basic Command Format](#-Basic-Command-Format)**
-- **[📘 Adding a Help Message](#-Adding-a-Help-Message)**
+- **[File Structure](#-File-Structure)**
+- **[Basic Command Format](#-Basic-Command-Format)**
+- **[Adding a Help Message](#-Adding-a-Help-Message)**
 
 # 📁 File Structure
 All commands should be defined in their own file which should be located in `ritoman_discord/bot/`. This gives the following command file location of `ritoman_discord/bot/<mycommand>.py`. 
