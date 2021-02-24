@@ -55,10 +55,61 @@ class MyCommand:
         await ctx.send("mycommand response")
 
 ```
+> Example implementation of a basic command
 
 This example will register and implement a command called `mycommand` which can be invoked by typing `@ritoman mycommand` into the discord server text channel. The command will then send a message to the discord server with the content "mycommand response". 
 
 # Adding a Help Message
+Every command should have a help message. These should follow a generic format which includes what the command does, how it is used and any error codes /  responses it can generate. 
+
+
+Every help command should follow this format
+```
+"""
+<command description>
+
+Usage:
+    <command usage> [<options>] [<arguments>] -> specific usage definition 
+"""
+```
+Example implementation of help command using previous example
+```python
+# in discord_ritoman.bot.mycommand.py
+from discord_ritoman.bot.bot_command import bot_command
+
+@bot_command("mycommand")
+class MyCommand:
+    @staticmethod
+    async def default(ctx, *args, **kwargs):
+        # send message to discord server to show this worked
+        await ctx.send("mycommand response")
+
+    @staticmethod
+    def help() -> str:
+        """
+        This is the help function. It is where you should define
+        the help text for this command. it is printed when a user
+        runs the commands `@ritoman help` or `@ritoman help mycommand`
+
+        Notes:
+        - this function is also marked static like the default 
+          function (same reason)
+
+        - this function can NOT marked `async` that is because there
+          is nothing here to await and thus if marked await the help
+          message will not be processed properly
+        """
+        return """
+        Basic command implemented for teaching / documentation purposes
+
+        Usage: 
+            @ritoman mycommand -> invokes this command (only supported way)
+        """
+```
+> Example of defining a help message for a command
+
+This example builds on the previous one by showing how you can define a help message for this command. Unlike the first example this is not necessary however, it is highly recommended for user experience and may be required in the future. 
+
 
 # Handling Arguments
 
