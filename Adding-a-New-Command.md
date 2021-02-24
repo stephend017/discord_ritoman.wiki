@@ -6,6 +6,7 @@ The command API for `discord_ritoman` is very robust and designed to make adding
 - **[Adding a Help Message](#-Adding-a-Help-Message)**
 - **[Handling Arguments](#-Handling-Arguments)**
 - **[Adding Command Options](#-Adding-Command-Options)**
+- **[Testing](#-Testing)**
 
 # 📁 File Structure
 All commands should be defined in their own file which should be located in `ritoman_discord/bot/`. This gives the following command file location of `ritoman_discord/bot/<mycommand>.py`. 
@@ -187,4 +188,50 @@ class MyCommand:
 
 This example demonstrates how options can be added to an existing command. Currently this feature is only supported with singular options (2 or more options per invoke is invalid). 
 
-# Testing
+# 🧪 Testing
+Testing is a big part of this application and all commands should be robustly unit tested. Unit Tests for each command are considered robust if it contains 100% line coverage (all paths / functions are tested), if there are arguments then it must be tested with and without them, and finally it should be tested for when any mocked units (ex: db functions) fail. To accomplish this effectively I will outline a generic format for testing that can be applied to any command.
+
+The first generic structure required is a decorator format which can be customized to fit the testing needs of each command. This decorator is designed in such a way so that it will decorate all testing functions. This then means that the job of testing functions is to simply validate output produced by running the command with given inputs and settings.
+
+```python
+# in test_bot_mycommand.py
+from tests.helpers import discord_ctx_mock
+from discord_ritoman.bot.mycommand import MyCommand
+
+def mycommand_test_helper(
+    option="--one",
+    # <any other arguments / settings needed for this test>
+):
+    def decorator(func):
+        @pytest.mark.asyncio
+        # use mock.patch.object to mock any objects used by the command here
+        async def wrapper():
+            # this is a mock discord context currently its only 
+            # function is to validate response messages
+            ctx = discord_ctx_mock()
+
+            # setup any mocks / settings needed to execute the test
+
+            # example way to test the input "@ritoman mycommand --add "seven"
+            # This code probably looks weird because commands are defined
+            # as classes but it works because the decorator `bot_command` returns
+            # a function not a class. The class only makes defining a command 
+            # easier and more organized. 
+            await MyCommand(ctx, option)
+
+            # validate function
+            func(ctx) # you can also pass other arguments for validation 
+
+        return wrapper
+    return decorator
+``` 
+
+Example testing function using the decorator defined above
+```python
+@mycommand_test_helper(option='--one')
+def test_mycommand_option_one(ctx):
+    """
+    this is where you should describe what this testcase does 
+    """
+    ctx.send.assert_called_once_with("option one")
+```
