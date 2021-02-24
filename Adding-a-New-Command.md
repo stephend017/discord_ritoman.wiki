@@ -1,7 +1,7 @@
 # Overview
 The command API for discord_ritoman is very robust and designed to make adding a new command easy. The API currently includes support for defining and registering a command, defining a help message for the command, and defining the default and optioned behavior. This document will go over how to build a command using this system that includes all of those features. 
 
-# File Structure
+# 📁 File Structure
 All commands should be defined in their own file which should be located in `ritoman_discord/bot/`. This gives the following command file location of `ritoman_discord/bot/<mycommand>.py`. 
 
 ```
@@ -19,7 +19,7 @@ All commands should be defined in their own file which should be located in `rit
 
 > Note: the file name needs to be added to the `__all__` variable defined in `__init__.py` otherwise the command will not be registered by the bot. This is being automated away in [issue #88](https://github.com/stephend017/discord_ritoman/issues/88) 
 
-# Basic Command Format
+# 🔨 Basic Command Format
 Every command is required to have a unique name and a default behavior function. They also require to be registered by the bot itself, this is done using a provided class decorator `bot_command` which takes a single argument `command_name` which is the unique command name to use.
 
 ```python
@@ -59,7 +59,7 @@ class MyCommand:
 
 This example will register and implement a command called `mycommand` which can be invoked by typing `@ritoman mycommand` into the discord server text channel. The command will then send a message to the discord server with the content "mycommand response". 
 
-# Adding a Help Message
+# 📘 Adding a Help Message
 Every command should have a help message. These should follow a generic format which includes what the command does, how it is used and any error codes /  responses it can generate. 
 
 
