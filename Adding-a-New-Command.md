@@ -5,6 +5,7 @@ The command API for `discord_ritoman` is very robust and designed to make adding
 - **[Basic Command Format](#-Basic-Command-Format)**
 - **[Adding a Help Message](#-Adding-a-Help-Message)**
 - **[Handling Arguments](#-Handling-Arguments)**
+- **[Adding Command Options](#-Adding-Command-Options)**
 
 # 📁 File Structure
 All commands should be defined in their own file which should be located in `ritoman_discord/bot/`. This gives the following command file location of `ritoman_discord/bot/<mycommand>.py`. 
@@ -128,6 +129,13 @@ from discord_ritoman.bot.bot_command import bot_command
 class MyCommand:
     @staticmethod
     async def default(ctx, *args, **kwargs):
+        """
+        all command arguments are passed via the *args variable
+        
+        Note: currently the **kwargs variable is empty but required
+        because the API reserves it as a way to pass metadata to the
+        command.
+        """
         # send message to discord server to show this worked
         await ctx.send(f"mycommand response: {args[0]}")
 
@@ -143,6 +151,40 @@ class MyCommand:
 
 This example shows how passing arguments to commands works. Accessing extra arguments works by just accessing `args[n]` where `n` is the argument being accessed. Arguments are also delimited by spaces in the message itself but spaces can be included in an argument by surrounding it with quotes (same as bash).
 
-# Adding Command Options
+# ⚙️ Adding Command Options
+There are complex commands that may require different options to be implemented, Example being a command that implements many different operations on the same piece or class of data. The API has a built-in way to handle this by defining option functions which have the format `option_<option_name>`. These functions are then implemented the same as default, with the only difference being that they are only called when the invoking command has the following format `@ritoman mycommand --<option_name> [<args>]`. 
+
+```python
+# in discord_ritoman.bot.mycommand.py
+from discord_ritoman.bot.bot_command import bot_command
+
+@bot_command("mycommand")
+class MyCommand:
+    @staticmethod
+    async def default(ctx, *args, **kwargs):
+        # send message to discord server to show this worked
+        await ctx.send(f"mycommand response: {args[0]}")
+
+    @staticmethod
+    async def option_one(ctx, *args, **kwargs):
+        """
+        This function is defined the same as default, 
+        like stated above the only difference is how its invoked. 
+        """
+        await ctx.send("option one called")
+
+    @staticmethod
+    def help() -> str:
+        return """
+        Basic command implemented for teaching / documentation purposes
+
+        Usage: 
+            @ritoman mycommand <message> -> invokes this command
+            @ritoman mycommand --one -> invokes option one of this command
+        """
+```
+> Note: when invoking a command with options the option parameter must be specified as the first argument
+
+This example demonstrates how options can be added to an existing command. Currently this feature is only supported with singular options (2 or more options per invoke is invalid). 
 
 # Testing
