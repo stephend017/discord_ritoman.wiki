@@ -4,6 +4,7 @@ The command API for `discord_ritoman` is very robust and designed to make adding
 - **[File Structure](#-File-Structure)**
 - **[Basic Command Format](#-Basic-Command-Format)**
 - **[Adding a Help Message](#-Adding-a-Help-Message)**
+- **[Handling Arguments](#-Handling-Arguments)**
 
 # 📁 File Structure
 All commands should be defined in their own file which should be located in `ritoman_discord/bot/`. This gives the following command file location of `ritoman_discord/bot/<mycommand>.py`. 
@@ -115,7 +116,32 @@ class MyCommand:
 This example builds on the previous one by showing how you can define a help message for this command. Unlike the first example this is not necessary however, it is highly recommended for user experience and may be required in the future. 
 
 
-# Handling Arguments
+# 📫 Handling Arguments
+All arguments passed to each command in this API are passed down to the class implementation via the `*args` variable. Currently they are passed to the function in the order that they were typed by the user so it is up to the function implementation itself to handle parsing and validating the arguments themselves. 
+
+Example implementation of using arguments with the previous example
+```python
+# in discord_ritoman.bot.mycommand.py
+from discord_ritoman.bot.bot_command import bot_command
+
+@bot_command("mycommand")
+class MyCommand:
+    @staticmethod
+    async def default(ctx, *args, **kwargs):
+        # send message to discord server to show this worked
+        await ctx.send(f"mycommand response: {args[0]}")
+
+    @staticmethod
+    def help() -> str:
+        return """
+        Basic command implemented for teaching / documentation purposes
+
+        Usage: 
+            @ritoman mycommand <message> -> invokes this command (only supported way)
+        """
+```
+
+This example shows how passing arguments to commands works. Accessing extra arguments works by just accessing `args[n]` where `n` is the argument being accessed. Arguments are also delimited by spaces in the message itself but spaces can be included in an argument by surrounding it with quotes (same as bash).
 
 # Adding Command Options
 
