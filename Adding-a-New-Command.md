@@ -24,7 +24,7 @@ All commands should be defined in their own file which should be located in `rit
 # |   +-- mycomand.py
 ```
 
-> Note: the file name needs to be added to the `__all__` variable defined in `__init__.py` otherwise the command will not be registered by the bot. This is being automated away in [issue #88](https://github.com/stephend017/discord_ritoman/issues/88) 
+The `__init__.py` file in this directory handles auto-importing of these commands so they can properly be registered by the system. (resolved in [issue #88](https://github.com/stephend017/discord_ritoman/issues/88))
 
 # 🔨 Basic Command Format
 Every command is required to have a unique name and a default behavior function. They also require to be registered by the bot itself, this is done using a provided class decorator `bot_command` which takes a single argument `command_name` which is the unique command name to use.
