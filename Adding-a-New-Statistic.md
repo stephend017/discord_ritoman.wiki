@@ -18,6 +18,8 @@ Before writing a new statistic its best to check if it has already been defined.
 did_user_win = get_stat('winner')['user']
 ```
 
+> Note: The statistics API currently has a limited usage which is currently scoped to just the rules API. This is because stats are designed to be used per user after a single game has been ended. 
+
 # 📁 File Structure
 Creating a new statistic is designed to be modular and scalable as well as simplistic. To achieve these 3 goals, the statistic API requires that all statistics be defined in a special folder `discord_ritoman/lol/stats/`. The API will load all statistics defined in this folder at runtime so they can be provided to other parts of the application. Each new statistic should be defined in its own file `discord_ritoman/lol/stats/<mystat>.py` where `mystat` is the name of the statistic.
 
