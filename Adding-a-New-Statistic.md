@@ -47,17 +47,32 @@ from discord_ritoman.lol.stats.match_stat import (
     LoLMatchStat   # base class
 )
 
+
+# this decorator registers this stat with the unique name
+# "mystat" and the required stats "kills" and "deaths" to
+# be processed before this one. This way as shown below
+# those stats can be accessed to calculate this one
 @lol_match_stat("mystat", requires=["kills", "deaths"])
 class MyStat(LoLMatchStat):
     def process(self, data: Dict[str, Any], timeline: Dict[str, Any], account_id: str,) -> Any:
         """
-        Function to process and calculate the statistic
+        Function to process and calculate the statistic. The match data,
+        timeline and current user's account ID are passed by default. 
         """
-        kills = get_stat("kills")
+
+        # this doesn't fail because we specify that both "kills" and
+        # "deaths" are calculated before this (see decorator above) 
+        kills = get_stat("kills") 
         deaths = get_stat("deaths")
         
+        # At the end of this function we return the final statistic
         return kills['total_kills'] / deaths['total_deaths']
+```
 
+This example statistic can then be accessed via
+
+```python
+mystat_value = get_stat("mystat")
 ```
 
 # 🧪 Testing
