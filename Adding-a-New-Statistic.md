@@ -34,8 +34,12 @@ Creating a new statistic is designed to be modular and scalable as well as simpl
 # |   |   +-- __init__.py
 # |   |   +-- mystat.py
 ``` 
-
+> Note: when adding a new statistic this is the only file needed to fully implement it
 
 # ✏️ Defining a New Statistic
+For defining a new statistic there are 2 main components defined by the API for you usage `lol_match_stat` and `LoLMatchStat`. These look similar but the difference is `LoLMatchStat` is a generic class that you implement and `lol_match_stat` is a class decorator that is used to register that statistic with the API. Both of these are used together to define a statistic. This will become clearer with the following example. 
+
+```python
+```
 
 # 🧪 Testing
