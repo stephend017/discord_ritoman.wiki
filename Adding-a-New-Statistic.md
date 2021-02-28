@@ -40,6 +40,24 @@ Creating a new statistic is designed to be modular and scalable as well as simpl
 For defining a new statistic there are 2 main components defined by the API for you usage `lol_match_stat` and `LoLMatchStat`. These look similar but the difference is `LoLMatchStat` is a generic class that you implement and `lol_match_stat` is a class decorator that is used to register that statistic with the API. Both of these are used together to define a statistic. This will become clearer with the following example. 
 
 ```python
+# in discord_ritoman/lol/stats/mystat.py
+from typing import Dict, Any
+from discord_ritoman.lol.stats.match_stat import (
+    lol_match_stat, # decorator
+    LoLMatchStat   # base class
+)
+
+@lol_match_stat("mystat", requires=["kills", "deaths"])
+class MyStat(LoLMatchStat):
+    def process(self, data: Dict[str, Any], timeline: Dict[str, Any], account_id: str,) -> Any:
+        """
+        Function to process and calculate the statistic
+        """
+        kills = get_stat("kills")
+        deaths = get_stat("deaths")
+        
+        return kills['total_kills'] / deaths['total_deaths']
+
 ```
 
 # 🧪 Testing
