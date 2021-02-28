@@ -1,9 +1,39 @@
 # 🎯 Overview
+Statistics are what drives `discord_ritoman` They can be used to provide valuable insight into games and allow for different messages and actions to be taken by the bot. The system implemented to build statistics is plugin in nature and allows for statistics to be recomputed at any time, rely on other predefined statistics having been calculated and allows for individual statistics to define their own API. This document will outline how to build a statistic and utilize all of its features.
+
+- **[Using Statistics](#-Using-Statistics)**
+- **[File Structure](#-File-Structure)**
+- **[Defining a New Statistic](#-Defining-a-New-Statistic)**
+- **[Testing](#-Testing)**
+
+# 🗃️ Using Statistics
+Before writing a new statistic its best to check if it has already been defined. The goal of this API is to reduce total computation needed to compute all statistics. All defined statistics can be accessed via the `get_stat` method. This method takes a single parameter `stat_name` which is the unique name of the statistic being queried. It will then either return a raw value (such as a `string`, `int`, or `float`) or might return a complex value such as a `List` or `Dict`. It is up to the individual API to define its return type. 
+
+```python
+# Example statistic usage
+
+# this uses the winner stat API to get if the user being processed won
+# the return type for this specific API is a dictionary where one of the
+# key value pairs is "user": bool
+did_user_win = get_stat('winner')['user']
+```
 
 # 📁 File Structure
+Creating a new statistic is designed to be modular and scalable as well as simplistic. To achieve these 3 goals, the statistic API requires that all statistics be defined in a special folder `discord_ritoman/lol/stats/`. The API will load all statistics defined in this folder at runtime so they can be provided to other parts of the application. Each new statistic should be defined in its own file `discord_ritoman/lol/stats/<mystat>.py` where `mystat` is the name of the statistic.
+
+```python
+# visualization of file structure
+
+# discord_ritoman
+# |
+# +-- lol
+# |   |
+# |   +-- stats
+# |   |   +-- __init__.py
+# |   |   +-- mystat.py
+``` 
+
 
 # ✏️ Defining a New Statistic
-
-# 📦 Using Statistics
 
 # 🧪 Testing
