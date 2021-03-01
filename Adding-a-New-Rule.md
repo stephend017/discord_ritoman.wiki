@@ -1,5 +1,5 @@
 # 🎯 Overview
 # 📁 File Structure
 # 🔨 Basic Rule Format
-# 🏃 Adding Rule Constraints
+# 🔒 Adding Rule Constraints
 # 🧪 Testing
