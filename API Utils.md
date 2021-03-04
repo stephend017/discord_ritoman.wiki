@@ -10,7 +10,7 @@
 # discord\_ritoman.utils
 
 <a name="discord_ritoman.utils.unix_time_millis"></a>
-#### unix\_time\_millis
+## unix\_time\_millis
 
 ```python
 unix_time_millis(dt: float) -> float
@@ -30,7 +30,7 @@ Returns the number of ms since the EPOCH
 - `float` - The time in ms since the epoch
 
 <a name="discord_ritoman.utils.create_logger"></a>
-#### create\_logger
+## create\_logger
 
 ```python
 create_logger(path: str) -> logging.Logger
@@ -50,7 +50,7 @@ Note: `path` should be `__file__` in most cases
 - `logging.Logger` - The logger created for the given file
 
 <a name="discord_ritoman.utils.dynamic_import_class"></a>
-#### dynamic\_import\_class
+## dynamic\_import\_class
 
 ```python
 dynamic_import_class(module_name: str, class_name: str) -> Any
@@ -69,7 +69,7 @@ Dynamically imports a class from a given module
 - `Any` - the class from the module specified
 
 <a name="discord_ritoman.utils.get_db_uri"></a>
-#### get\_db\_uri
+## get\_db\_uri
 
 ```python
 get_db_uri(db_type: str, user: str, password: str, host: str, port: int, db_name: str) -> str
