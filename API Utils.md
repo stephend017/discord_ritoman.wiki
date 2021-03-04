@@ -1,12 +1,33 @@
 # Table of Contents
 
 * [discord\_ritoman.utils](#discord_ritoman.utils)
+  * [unix\_time\_millis](#discord_ritoman.utils.unix_time_millis)
   * [create\_logger](#discord_ritoman.utils.create_logger)
   * [dynamic\_import\_class](#discord_ritoman.utils.dynamic_import_class)
   * [get\_db\_uri](#discord_ritoman.utils.get_db_uri)
 
 <a name="discord_ritoman.utils"></a>
 # discord\_ritoman.utils
+
+<a name="discord_ritoman.utils.unix_time_millis"></a>
+#### unix\_time\_millis
+
+```python
+unix_time_millis(dt: float) -> float
+```
+
+Returns the number of ms since the EPOCH
+
+**Arguments**:
+
+- `dt` _float_ - The timestamp to convert in
+  seconds. This can be derived from
+  `datetime.datetime.now()`
+  
+
+**Returns**:
+
+- `float` - The time in ms since the epoch
 
 <a name="discord_ritoman.utils.create_logger"></a>
 #### create\_logger
