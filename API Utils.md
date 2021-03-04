@@ -5,6 +5,7 @@
   * [create\_logger](#discord_ritoman.utils.create_logger)
   * [dynamic\_import\_class](#discord_ritoman.utils.dynamic_import_class)
   * [get\_db\_uri](#discord_ritoman.utils.get_db_uri)
+  * [with\_logging](#discord_ritoman.utils.with_logging)
 
 <a name="discord_ritoman.utils"></a>
 # discord\_ritoman.utils
@@ -91,4 +92,14 @@ builds a database uri from the given parameters
 **Returns**:
 
 - `str` - the full db uri
+
+<a name="discord_ritoman.utils.with_logging"></a>
+## with\_logging
+
+```python
+with_logging(func, logger: logging.Logger, log_message: str = "Function failed", default: Any = None, **kwargs, ,) -> Any
+```
+
+Runs a specified function within a try catch block and
+logs an errors.
 
