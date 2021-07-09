@@ -19,7 +19,7 @@ class LoLMatchStat()
 ```
 
 <a name="discord_ritoman.lol.stats.match_stat.LoLMatchStat.process"></a>
-#### process
+### process
 
 ```python
  | process(data: Dict[str, Any], timeline: Dict[str, Any], account_id: str) -> Any
@@ -40,7 +40,7 @@ function to compute a new stat
 - `Any` - Value of this statistic
 
 <a name="discord_ritoman.lol.stats.match_stat.LoLMatchStat.description"></a>
-#### description
+### description
 
 ```python
  | description()
@@ -50,7 +50,7 @@ Returns a description of this statistic. This should include
 what is calculated, what is required and how it can be used.
 
 <a name="discord_ritoman.lol.stats.match_stat.can_process"></a>
-#### can\_process
+## can\_process
 
 ```python
 can_process(wrapper_cls) -> bool
@@ -59,7 +59,7 @@ can_process(wrapper_cls) -> bool
 Returns true if the stat can be processed false otherwise
 
 <a name="discord_ritoman.lol.stats.match_stat.update_unprocessed"></a>
-#### update\_unprocessed
+## update\_unprocessed
 
 ```python
 update_unprocessed()
@@ -68,7 +68,7 @@ update_unprocessed()
 updates all unprocessed stats
 
 <a name="discord_ritoman.lol.stats.match_stat.lol_match_stat"></a>
-#### lol\_match\_stat
+## lol\_match\_stat
 
 ```python
 lol_match_stat(name: str, requires: List[str] = [])
