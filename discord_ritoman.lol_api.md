@@ -8,6 +8,7 @@
   * [get\_match\_data](#discord_ritoman.lol_api.get_match_data)
   * [get\_match\_timeline](#discord_ritoman.lol_api.get_match_timeline)
   * [get\_puuid](#discord_ritoman.lol_api.get_puuid)
+  * [get\_encrypted\_summoner\_id](#discord_ritoman.lol_api.get_encrypted_summoner_id)
   * [get\_active\_game](#discord_ritoman.lol_api.get_active_game)
 
 <a name="discord_ritoman.lol_api"></a>
@@ -153,12 +154,32 @@ Returns a riot puuid based on a summoner name
 
 - `str` - the puuid for the given summoner
 
+<a name="discord_ritoman.lol_api.get_encrypted_summoner_id"></a>
+## get\_encrypted\_summoner\_id
+
+```python
+@lru_cache
+get_encrypted_summoner_id(puuid: str) -> str
+```
+
+Returns a riot encrypted summoner id based on a summoner puuid
+
+**Arguments**:
+
+- `summoner_name` _str_ - the puuid of the summoner
+  to get a encrypted summoner id for
+  
+
+**Returns**:
+
+- `str` - the encrypted summoner id for the given summoner
+
 <a name="discord_ritoman.lol_api.get_active_game"></a>
 ## get\_active\_game
 
 ```python
 @lru_cache
-get_active_game(account_id: str)
+get_active_game(encrypted_summoner_id: str)
 ```
 
 TODO
