@@ -138,7 +138,6 @@ Returns a timeline of the match
 ## get\_puuid
 
 ```python
-@lru_cache
 get_puuid(summoner_name: str) -> str
 ```
 
@@ -158,7 +157,6 @@ Returns a riot puuid based on a summoner name
 ## get\_encrypted\_summoner\_id
 
 ```python
-@lru_cache
 get_encrypted_summoner_id(puuid: str) -> str
 ```
 
@@ -178,7 +176,6 @@ Returns a riot encrypted summoner id based on a summoner puuid
 ## get\_active\_game
 
 ```python
-@lru_cache
 get_active_game(encrypted_summoner_id: str) -> Optional[LoLMatchStartData]
 ```
 
