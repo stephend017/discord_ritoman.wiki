@@ -179,7 +179,7 @@ Returns a riot encrypted summoner id based on a summoner puuid
 
 ```python
 @lru_cache
-get_active_game(encrypted_summoner_id: str)
+get_active_game(encrypted_summoner_id: str) -> Optional[LoLMatchStartData]
 ```
 
 TODO
