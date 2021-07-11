@@ -25,5 +25,5 @@ class BetCommand()
 
 Allows a user to place a bet on a player in an active game
 
-@ritoman casino bet @akash 100 win
+@ritoman bet @akash 100 win
 
