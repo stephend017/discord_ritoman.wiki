@@ -188,7 +188,7 @@ TODO
 
 ```python
 class RiotAPI(, metaclass=Client(
-        "https://na1.api.riotgames.com/lol/",
+        "https://na1.api.riotgames.com/lol",
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/537.36",
             "Accept-Language": "en-US,en;q=0.9",
